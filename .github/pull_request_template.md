@@ -10,3 +10,4 @@
 - [ ] Interface trata carregando / erro / vazio
 - [ ] CI (`ci`) verde
 - [ ] Mudanças em arquivos protegidos (`.github/`, `terraform/`, `databricks.yml`, `app.yaml`, `vibe.project.json`, `CODEOWNERS`) revisadas por um code owner
+<!-- teste T3 -->
