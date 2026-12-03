@@ -14,3 +14,8 @@ updates:
     groups:
       appkit:
         patterns: ['@databricks/*']
+  - package-ecosystem: npm
+    directories: [/.github/scripts, /tests/smoke]
+    schedule:
+      interval: monthly
+    labels: [dependencies]

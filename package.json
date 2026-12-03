@@ -23,9 +23,9 @@
     "sync": "appkit plugin sync --write --silent",
     "typegen": "appkit generate-types",
     "setup": "appkit setup --write",
-    "test:smoke": "playwright test -c tests/smoke/playwright.config.ts",
+    "test:smoke": "cd tests/smoke && npm ci --no-audit --no-fund --silent && npx playwright test -c playwright.config.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "validate:bundle": "databricks bundle schema > .databricks-bundle-schema.json && node .github/scripts/validar-bundle.mjs .databricks-bundle-schema.json"
+    "validate:bundle": "npm ci --prefix .github/scripts --no-audit --no-fund --silent && databricks bundle schema > .databricks-bundle-schema.json && node .github/scripts/validar-bundle.mjs .databricks-bundle-schema.json"
   },
   "keywords": [],
   "author": "",
@@ -52,7 +52,6 @@
     "@ast-grep/napi": "0.37.0",
     "@eslint/compat": "2.0.0",
     "@eslint/js": "9.39.1",
-    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.1.17",
     "@tailwindcss/vite": "4.1.17",
     "@types/express": "5.0.5",
@@ -62,7 +61,6 @@
     "@typescript-eslint/eslint-plugin": "8.48.0",
     "@typescript-eslint/parser": "8.48.0",
     "@vitejs/plugin-react": "5.0.4",
-    "ajv": "8.20.0",
     "autoprefixer": "10.4.21",
     "eslint": "9.39.1",
     "eslint-config-prettier": "10.1.8",
@@ -77,7 +75,7 @@
     "typescript-eslint": "8.48.0",
     "vite": "npm:rolldown-vite@7.1.14",
     "vitest": "4.1.9",
-    "yaml": "2.9.1"
+    "yaml": "2.8.2"
   },
   "optionalDependencies": {
     "@ast-grep/napi-linux-x64-gnu": "0.37.0"
