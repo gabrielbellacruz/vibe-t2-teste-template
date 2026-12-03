@@ -192,3 +192,32 @@ describe('CODEOWNERS', () => {
     }
   });
 });
+
+describe('workflows de CI/CD', () => {
+  const workflow = (nome: string) =>
+    parse(ler(`.github/workflows/${nome}`)) as {
+      on: Record<string, unknown>;
+      permissions: Record<string, string>;
+      jobs: Record<string, { name?: string }>;
+    };
+
+  test('job "ci" existe (status check obrigatório)', () => {
+    expect(workflow('ci.yml').jobs.ci.name).toBe('ci');
+  });
+
+  test('protected-paths roda em pull_request_target só com leitura e sem checkout', () => {
+    const wf = workflow('protected-paths.yml');
+    expect(Object.keys(wf.on)).toEqual(['pull_request_target']);
+    expect(wf.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
+    expect(wf.jobs['protected-paths'].name).toBe('protected-paths');
+    const texto = ler('.github/workflows/protected-paths.yml');
+    expect(texto).not.toMatch(/actions\/checkout/);
+    expect(texto).not.toMatch(/secrets\./);
+    expect(texto).not.toMatch(/github\.event\.pull_request\.(head\.ref|title|body)/);
+  });
+
+  test('deploys usam GitHub Environments staging e prod', () => {
+    expect(ler('.github/workflows/deploy-staging.yml')).toMatch(/name: staging/);
+    expect(ler('.github/workflows/deploy-prod.yml')).toMatch(/name: prod/);
+  });
+});

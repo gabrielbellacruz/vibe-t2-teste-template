@@ -12,8 +12,17 @@ Ele cria, para **staging** e **prod**:
 | GitHub Environment `staging` / `prod` | Deployment branch policy: `release/*` → staging, `main` → prod |
 | Variáveis do Environment | `DATABRICKS_HOST`, `DATABRICKS_CLIENT_ID`, `DATABRICKS_WAREHOUSE_ID`, `DATABRICKS_TOKEN_AUDIENCE` |
 
-Os **rulesets** de branch (`main`, `release/**`), o CODEOWNERS e o secret scanning são configurados
-pelo Vibe Studio ao criar o repositório. Para fazer isso manualmente, veja `docs/` da plataforma.
+Os **rulesets** de branch, o CODEOWNERS e o secret scanning são configurados pelo Vibe Studio ao criar
+o repositório (`vibe-studio-main` e `vibe-studio-release`). Referência:
+
+| Ruleset | Regras |
+|---|---|
+| `main` | PR obrigatório; checks `ci` (integration_id 15368 = GitHub Actions); sem force-push/delete; bypass só do GitHub App em modo PR |
+| `release/**` | PR obrigatório com `VS_RELEASE_REQUIRED_REVIEWS` aprovações (padrão 1) + code owner; checks `ci` e, quando reviews = 0, `protected-paths` (integration_id 15368); sem force-push/delete; `do_not_enforce_on_create` |
+
+Com `VS_RELEASE_REQUIRED_REVIEWS=0` o GitHub não aplica a revisão de code owner. Por isso o workflow
+`protected-paths` (variável de repositório `PROTECTED_PATHS_ENFORCE=true`) bloqueia PRs para
+`release/**` que alterem caminhos do CODEOWNERS.
 
 ## Pré-requisitos
 

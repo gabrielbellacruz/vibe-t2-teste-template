@@ -1,10 +1,10 @@
 /**
- * Sobe o app de verdade (plugins analytics + server) com o kit de testes do AppKit:
+ * Sobe o app de verdade (plugin analytics + servidor do kit em porta efêmera) com o kit de testes do AppKit:
  * sem workspace, sem credenciais e sem rede. Roda no CI de todo PR.
  */
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { analytics, server } from '@databricks/appkit';
+import { analytics } from '@databricks/appkit';
 import { createSuccessfulSQLResponse, createTestApp } from '@databricks/appkit/testing';
 import { describe, expect, test } from 'vitest';
 
@@ -25,7 +25,7 @@ const COLUNAS = [
 describe('app (integração)', () => {
   test('executa a consulta de exemplo em nome do usuário (OBO)', async () => {
     const app = await createTestApp({
-      plugins: [analytics(), server()],
+      plugins: [analytics()],
       env: ENV,
       responses: {
         'statementExecution.executeStatement': createSuccessfulSQLResponse(LINHAS, COLUNAS),
@@ -45,7 +45,7 @@ describe('app (integração)', () => {
   });
 
   test('recusa consulta que não existe', async () => {
-    const app = await createTestApp({ plugins: [analytics(), server()], env: ENV });
+    const app = await createTestApp({ plugins: [analytics()], env: ENV });
     try {
       const res = await app.post('/api/analytics/query/nao_existe', { body: {}, obo: true });
       const corpo = await res.text();
@@ -58,7 +58,7 @@ describe('app (integração)', () => {
   test.runIf(existsSync(path.resolve(__dirname, '../../client/dist/index.html')))(
     'serve a interface compilada',
     async () => {
-      const app = await createTestApp({ plugins: [analytics(), server()], env: ENV, nodeEnv: 'production' });
+      const app = await createTestApp({ plugins: [analytics()], env: ENV, nodeEnv: 'production' });
       try {
         const res = await app.get('/');
         expect(res.status).toBe(200);
