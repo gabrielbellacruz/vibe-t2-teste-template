@@ -1,6 +1,6 @@
 # C3b: controle compensatório para instalações sem revisão obrigatória
 # (VS_RELEASE_REQUIRED_REVIEWS=0). Falha se o PR para release/** alterar, criar, apagar ou
-# renomear qualquer caminho listado no CODEOWNERS da branch de destino.
+# renomear qualquer caminho listado no CODEOWNERS da branch de destino (PRs para release/** e main).
 #
 # Segurança:
 #   - pull_request_target roda o workflow da branch de DESTINO (o PR não consegue editá-lo);
@@ -15,7 +15,7 @@ name: protected-paths
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
-    branches: ['release/**']
+    branches: [main, 'release/**']
 
 permissions:
   contents: read
@@ -28,6 +28,8 @@ concurrency:
 jobs:
   protected-paths:
     name: protected-paths
+    # No repositório template não há releases; o check vale nos repositórios de projeto.
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
