@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "project": {
-    "name": "Meu App",
-    "slug": "vibe-app",
-    "area": "geral"
+    "name": "Teste T2",
+    "slug": "t2-teste",
+    "area": "qa"
   },
   "apps": {
-    "dev": "vibe-app-dev",
-    "staging": "vibe-app-stg",
-    "prod": "vibe-app"
+    "dev": "t2-teste-dev",
+    "staging": "t2-teste-stg",
+    "prod": "t2-teste"
   },
   "style": {
     "theme": "databricks",
