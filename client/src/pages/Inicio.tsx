@@ -34,7 +34,7 @@ export function Inicio() {
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Visão geral</h2>
+          <h2 className="text-2xl font-bold text-foreground">Visão geral de vendas</h2>
           <p className="text-sm text-muted-foreground">Dados de exemplo. Peça ao assistente para usar os seus dados.</p>
         </div>
         <div className="w-full space-y-2 md:w-56">
