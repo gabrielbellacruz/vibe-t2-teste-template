@@ -9,7 +9,7 @@ description: Criar e manter testes do app (Vitest para unidade/integração e Pl
 |---|---|---|---|
 | `tests/unit/` | Vitest | CI de todo PR | Funções puras (`client/src/lib`), contrato do projeto (`contrato.test.ts`) |
 | `tests/integration/` | Vitest + `@databricks/appkit/testing` | CI de todo PR | Sobe o app sem workspace e chama as consultas com dados simulados |
-| `tests/smoke/` | Playwright | Após implantar em teste/produção | Abre o app publicado e confere a página inicial |
+| `tests/smoke/` | Playwright (pacote próprio, `tests/smoke/package.json`) | Após implantar em teste/produção | Abre o app publicado e confere a página inicial |
 
 ## Regras
 
@@ -20,6 +20,7 @@ description: Criar e manter testes do app (Vitest para unidade/integração e Pl
 - Ao mudar textos da página inicial, ajuste os seletores de `tests/smoke/app.spec.ts`. Use só
   `getByRole`, `getByText`, `getByLabel`, `getByPlaceholder` (APIs do Playwright).
 - Testes de integração: um app por vez; sempre `await app.close()` em `finally`.
+- Não adicione dependências de teste no `package.json` da raiz: ele é instalado pelo Databricks Apps.
 
 ## Comandos
 

@@ -18,6 +18,7 @@ export default tseslint.config(
       '**/.databricks/**',
       'shared/appkit-types/**',
       '.github/**',
+      'tests/smoke/**',
       'playwright-report/**',
       'test-results/**',
     ],

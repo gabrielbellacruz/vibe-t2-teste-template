@@ -103,17 +103,19 @@ runs:
       with:
         node-version: 22
         cache: npm
+        cache-dependency-path: tests/smoke/package-lock.json
 
     - name: Smoke test (Playwright)
       if: inputs.smoke-test == 'true'
       shell: bash
       run: |
         set -euo pipefail
-        npm ci --ignore-scripts --no-audit --no-fund
-        npx playwright install --with-deps chromium
         SMOKE_TOKEN=$(bash .github/scripts/token-databricks.sh)
         export SMOKE_TOKEN
-        npm run test:smoke
+        cd tests/smoke
+        npm ci --no-audit --no-fund
+        npx playwright install --with-deps chromium
+        npx playwright test -c playwright.config.ts
       env:
         SMOKE_URL: ${{ steps.app.outputs.url }}
         CI: 'true'
