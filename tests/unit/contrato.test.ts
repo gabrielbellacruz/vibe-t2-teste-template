@@ -216,6 +216,18 @@ describe('workflows de CI/CD', () => {
     expect(texto).not.toMatch(/github\.event\.pull_request\.(head\.ref|title|body)/);
   });
 
+  test('promotion-source só lê e valida o deploy de staging do commit', () => {
+    const wf = workflow('promotion-source.yml');
+    expect(Object.keys(wf.on)).toEqual(['pull_request_target']);
+    expect(wf.permissions).toEqual({ contents: 'read', 'pull-requests': 'read', deployments: 'read', actions: 'read' });
+    expect(wf.jobs['promotion-source'].name).toBe('promotion-source');
+    const texto = ler('.github/workflows/promotion-source.yml');
+    expect(texto).not.toMatch(/actions\/checkout/);
+    expect(texto).not.toMatch(/secrets\./);
+    expect(texto).toMatch(/deploy-staging\.yml/);
+    expect(texto).toMatch(/15368/);
+  });
+
   test('deploys usam GitHub Environments staging e prod', () => {
     expect(ler('.github/workflows/deploy-staging.yml')).toMatch(/name: staging/);
     expect(ler('.github/workflows/deploy-prod.yml')).toMatch(/name: prod/);

@@ -17,8 +17,15 @@ o repositório (`vibe-studio-main` e `vibe-studio-release`). Referência:
 
 | Ruleset | Regras |
 |---|---|
-| `main` | PR obrigatório; checks `ci` (integration_id 15368 = GitHub Actions); sem force-push/delete; bypass só do GitHub App em modo PR |
-| `release/**` | PR obrigatório com `VS_RELEASE_REQUIRED_REVIEWS` aprovações (padrão 1) + code owner; checks `ci` e, quando reviews = 0, `protected-paths` (integration_id 15368); sem force-push/delete; `do_not_enforce_on_create` |
+| `main` | PR obrigatório; checks `ci` e `promotion-source` (e `protected-paths` quando reviews = 0), todos com integration_id 15368 (GitHub Actions); sem force-push/delete; em produção, *restrict updates* com o GitHub App como único bypass (modo PR) |
+| `release/**` | `creation` restrita (bypass: GitHub App em produção; admin do repo no E2E); PR obrigatório com `VS_RELEASE_REQUIRED_REVIEWS` aprovações (padrão 1) + code owner; checks `ci` e, quando reviews = 0, `protected-paths` (integration_id 15368, `do_not_enforce_on_create`); sem force-push/delete |
+
+Event policy do repositório (obrigatória em repos públicos desde 02/12/2026): `POST /repos/{owner}/{repo}/actions/policies`
+com `restrict_action_events` = `[pull_request_target]` só para `.github/workflows/protected-paths.yml` e
+`.github/workflows/promotion-source.yml`. Sem ela esses checks não rodam e o merge fica bloqueado (fail-closed).
+
+`promotion-source` só aprova PR para `main` vindo de `release/vN` deste repositório cujo commit tenha um
+deployment `staging` com sucesso criado pelo GitHub Actions (app 15368) no run de `deploy-staging.yml`.
 
 Com `VS_RELEASE_REQUIRED_REVIEWS=0` o GitHub não aplica a revisão de code owner. Por isso o workflow
 `protected-paths` (variável de repositório `PROTECTED_PATHS_ENFORCE=true`) bloqueia PRs para
