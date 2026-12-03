@@ -3,8 +3,12 @@
 # (o CLI do Databricks autentica sozinho; este script existe porque o Playwright precisa do token).
 #   - Com DATABRICKS_CLIENT_SECRET: client credentials (fallback).
 #   - Sem segredo: troca o token OIDC do GitHub Actions (workload identity federation).
-# Imprime o token em stdout e o mascara nos logs.
+# Uso: token-databricks.sh <arquivo-de-saida>
+# Grava o token no arquivo (permissão 600) e emite ::add-mask:: no stdout do runner, para que o
+# valor nunca apareça nos logs. Não capture a saída deste script com $(...).
 set -euo pipefail
+saida="${1:?informe o arquivo de saida}"
+umask 077
 host="${DATABRICKS_HOST%/}"
 : "${DATABRICKS_CLIENT_ID:?DATABRICKS_CLIENT_ID não definido}"
 
@@ -28,4 +32,4 @@ fi
 token=$(jq -r .access_token <<<"$resposta")
 [[ -n "$token" && "$token" != "null" ]] || { echo "Não foi possível obter token" >&2; exit 1; }
 echo "::add-mask::${token}"
-printf '%s' "$token"
+printf '%s' "$token" > "$saida"

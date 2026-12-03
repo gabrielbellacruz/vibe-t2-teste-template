@@ -110,11 +110,13 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        SMOKE_TOKEN=$(bash .github/scripts/token-databricks.sh)
+        bash .github/scripts/token-databricks.sh "$RUNNER_TEMP/smoke-token"
+        SMOKE_TOKEN=$(cat "$RUNNER_TEMP/smoke-token")
+        rm -f "$RUNNER_TEMP/smoke-token"
         export SMOKE_TOKEN
         cd tests/smoke
         npm ci --no-audit --no-fund
-        npx playwright install --with-deps chromium
+        npx playwright install --with-deps --only-shell chromium
         npx playwright test -c playwright.config.ts
       env:
         SMOKE_URL: ${{ steps.app.outputs.url }}

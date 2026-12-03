@@ -19,6 +19,16 @@ resource "databricks_mws_permission_assignment" "workspace" {
   permissions  = ["USER"]
 }
 
+# Entitlements mínimos no workspace (sem eles a API recusa: "This API is disabled for users
+# without the databricks-sql-access or workspace-access ... entitlements").
+resource "databricks_entitlements" "deploy" {
+  provider              = databricks.workspace
+  service_principal_id  = local.sp_id
+  workspace_access      = true
+  databricks_sql_access = true
+  depends_on            = [databricks_mws_permission_assignment.workspace]
+}
+
 # Workload identity federation: aceita apenas tokens do GitHub Actions deste repositório
 # rodando no GitHub Environment deste ambiente. Nenhum segredo é emitido.
 resource "databricks_service_principal_federation_policy" "github" {
